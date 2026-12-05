@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.daliylist.segmenttest"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/><application android:label="daliylist integration tests"/><instrumentation android:name=".SegmentTest" android:targetPackage="app.daliylist" /></manifest>
