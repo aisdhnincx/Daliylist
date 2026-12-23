@@ -1,6 +1,7 @@
 param(
     [string]$Sdk = $env:ANDROID_HOME,
-    [string]$Jdk = $env:JAVA_HOME
+    [string]$Jdk = $env:JAVA_HOME,
+    [switch]$SkipTests
 )
 $ErrorActionPreference = 'Stop'
 if (!(Test-Path "$Sdk/platforms")) { throw 'Set -Sdk to your Android SDK directory.' }
@@ -16,7 +17,7 @@ $tmp = Join-Path $out ([guid]::NewGuid().ToString())
 New-Item "$tmp/classes","$tmp/dex","$tmp/gen","$tmp/tests" -ItemType Directory -Force | Out-Null
 function Run($exe, [string[]]$params) { & $exe @params; if ($LASTEXITCODE -ne 0) { throw "$exe failed ($LASTEXITCODE)" } }
 Run "$bt/aapt2.exe" @('compile','--dir',"$src/res",'-o',"$tmp/res.zip")
-Run "$bt/aapt2.exe" @('link','-o',"$tmp/base.apk",'-I',$android,'--manifest',"$src/AndroidManifest.xml",'-A',"$src/assets",'--java',"$tmp/gen",'--version-code','4','--version-name','1.2.1',"$tmp/res.zip")
+Run "$bt/aapt2.exe" @('link','-o',"$tmp/base.apk",'-I',$android,'--manifest',"$src/AndroidManifest.xml",'-A',"$src/assets",'--java',"$tmp/gen",'--version-code','9','--version-name','1.5.1',"$tmp/res.zip")
 $files = @(Get-ChildItem "$src/java","$tmp/gen" -Recurse -Filter *.java | ForEach-Object FullName)
 Run "$Jdk/bin/javac.exe" (@('-encoding','UTF-8','-source','8','-target','8','-classpath',$android,'-d',"$tmp/classes") + $files)
 Run "$Jdk/bin/jar.exe" @('cf',"$tmp/app.jar",'-C',"$tmp/classes",'.')
@@ -27,6 +28,8 @@ $key = "$out/debug.jks"
 if (!(Test-Path $key)) { Run "$Jdk/bin/keytool.exe" @('-genkeypair','-keystore',$key,'-storepass','android','-keypass','android','-alias','androiddebugkey','-dname','CN=Android Debug','-keyalg','RSA','-validity','10000') }
 Run "$bt/apksigner.bat" @('sign','--ks',$key,'--ks-pass','pass:android','--out',"$out/daliylist-debug.apk","$tmp/aligned.apk")
 Run "$bt/apksigner.bat" @('verify','--verbose',"$out/daliylist-debug.apk")
-Run "$Jdk/bin/javac.exe" @('-encoding','UTF-8','-classpath',"$tmp/classes",'-d',"$tmp/tests","$PSScriptRoot/tests/RulesTest.java")
-Run "$Jdk/bin/java.exe" @('-classpath',"$tmp/classes;$tmp/tests",'app.daliylist.RulesTest')
+if (!$SkipTests) {
+    Run "$Jdk/bin/javac.exe" @('-encoding','UTF-8','-classpath',"$tmp/classes",'-d',"$tmp/tests","$PSScriptRoot/tests/RulesTest.java")
+    Run "$Jdk/bin/java.exe" @('-classpath',"$tmp/classes;$tmp/tests",'app.daliylist.RulesTest')
+}
 Write-Output "$out/daliylist-debug.apk"

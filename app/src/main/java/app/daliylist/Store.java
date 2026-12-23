@@ -38,6 +38,10 @@ final class Store extends SQLiteOpenHelper {
     static class Task {
         long id; String title,kind; LocalDate start,end; boolean achieved,done; int count,period; String times; Set<String> sent;
         String unit;
+        String planId;
+        int revision;
+        boolean joint, mine;
+        String tag(){return planId==null?Long.toString(id):planId;}
         List<Part> parts=new ArrayList<>();
         boolean active(LocalDate day) { return day.equals(Rules.occurrence(kind,start,end,period,day)); }
         boolean wish() { return kind.equals("wish"); }
@@ -58,7 +62,7 @@ final class Store extends SQLiteOpenHelper {
         Map<Long,Task> segmented=new HashMap<>();
         for(Task task:rows) if(Part.segmented(task.kind)) segmented.put(task.id,task);
         if(!segmented.isEmpty()) {
-            String points="SELECT p.*,d.part IS NOT NULL FROM part p JOIN task t ON t.id=p.task LEFT JOIN part_done d ON d.part=p.id AND d.scope=CASE WHEN t.kind='life' THEN ? ELSE '*' END ORDER BY p.task,p.pos";
+            String points="SELECT p.*,d.part IS NOT NULL FROM part p JOIN task t ON t.id=p.task LEFT JOIN part_done d ON d.part=p.id AND d.scope=CASE WHEN t.kind='life' THEN min(?,t.end) ELSE '*' END ORDER BY p.task,p.pos";
             try(Cursor c=getReadableDatabase().rawQuery(points,new String[]{day.toString()})){
                 while(c.moveToNext()){
                     Task task=segmented.get(c.getLong(1));
@@ -77,7 +81,7 @@ final class Store extends SQLiteOpenHelper {
         }
         return rows;
     }
-    void save(long id,String title,String kind,LocalDate start,LocalDate end,int period,String times,String unit,List<Part> parts) {
+    long save(long id,String title,String kind,LocalDate start,LocalDate end,int period,String times,String unit,List<Part> parts) {
         ContentValues v=new ContentValues(); v.put("title",title); v.put("kind",kind); v.put("start",start.toString()); v.put("end",end.toString());
         v.put("period",period); v.put("times",times); v.put("unit",unit);
         SQLiteDatabase db=getWritableDatabase();
@@ -91,6 +95,7 @@ final class Store extends SQLiteOpenHelper {
             if(Part.segmented(kind)) saveParts(db,id,parts);
             db.setTransactionSuccessful();
         } finally { db.endTransaction(); }
+        return id;
     }
     private void saveParts(SQLiteDatabase db,long task,List<Part> parts) {
         Set<Long> previous=new HashSet<>();
@@ -125,4 +130,7 @@ final class Store extends SQLiteOpenHelper {
     }
     void achieve(long id,boolean yes) { getWritableDatabase().execSQL("UPDATE task SET achieved=? WHERE id=?",new Object[]{yes?1:0,id}); }
     void remove(long id) { getWritableDatabase().delete("task","id=?",new String[]{Long.toString(id)}); }
+    void removeExpired(LocalDate cutoff){
+        getWritableDatabase().delete("task","end<?",new String[]{cutoff.toString()});
+    }
 }

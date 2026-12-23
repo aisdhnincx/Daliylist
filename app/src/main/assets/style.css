@@ -4,3 +4,43 @@ fieldset{margin:16px 0;border:1px solid #bdcbbf;border-radius:12px;padding:10px 
 [hidden]{display:none!important}
 
 nav button{width:23%}.partCard{border:1px solid #dde1d6;border-radius:14px;background:#fff;margin:9px 0;overflow:hidden}.partHead{display:flex;align-items:flex-start;padding:14px}.partSummary{background:transparent;text-align:left;flex:1;min-width:0;padding:0}.partSummary b,.partSummary span{display:block}.partSummary b{margin:3px 0 10px;overflow-wrap:anywhere}.progressText{font-size:14px}.partSummary progress{display:block;width:100%;height:7px;appearance:none;margin:7px 0;border:none;border-radius:8px;overflow:hidden}.partSummary progress::-webkit-progress-bar{background:#e3ebdf}.partSummary progress::-webkit-progress-value{background:#467b5b}.partList{border-top:1px solid #dde1d6;padding:0 14px}.partItem{display:flex;align-items:center;gap:10px;background:#fff;padding:12px 0;width:100%;text-align:left;border-bottom:1px solid #edf0e8;font-size:14px}.partItem strong{margin-left:auto}.partItem small{display:block;color:#617366;font-weight:400}.partItem[aria-pressed=true] .partCheck{background:#315e48;color:white}.partCheck{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#edf3e9;flex:none}.pointEditor{margin:12px 0;padding:10px;border:1px solid #d7e0d3;border-radius:10px}.pointEditor .section{margin:0}.pointEditor label{margin-top:6px}.pointEditor [data-drop]{color:#775746}
+
+nav button{width:19%}.loveCard{background:#fff7f6;border:1px solid #e9cacf;border-radius:16px;padding:16px;margin:14px 0}.loveCard h2{margin:8px 0;overflow-wrap:anywhere}.loveCard small{color:#854956}.loveCard progress{width:100%;accent-color:#b35870}.heart,.cloudForm button,.loveCard>button{border-radius:10px;padding:10px 14px;background:#97485e;color:white;margin:8px 0}.cloudForm{padding:8px 0}.privacy{display:flex;align-items:center;gap:8px}.privacy input{width:22px;min-height:22px}#coupleStatus{color:#834655;overflow-wrap:anywhere}
+#alarmInfo{padding:20px}#alarmInfo button{margin:4px;padding:9px;border-radius:8px}#alarmInfo p{line-height:1.6}
+.planActions{display:flex;gap:10px;margin-top:18px}
+.planActions button{flex:1;background:#97485e;color:white;border-radius:12px;padding:14px 8px}
+.planActions button+button{background:#f7e4e8;color:#803a50}
+.loveCard summary,.loveCard p{overflow-wrap:anywhere}
+.loveCard .heart{display:block;width:100%;text-align:left;overflow-wrap:anywhere}
+.loveCard .heart small{display:block;color:inherit;font-weight:400}
+.loveCard .heart[aria-pressed=true],.cloudForm .plain{background:#f8e6e9;color:#77374b}
+.cloudForm small{display:block;margin-top:6px;color:#67575b}
+.cloudForm img{max-width:100%}
+.coupleHeading,.accountLine{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.coupleHeading h1{margin:0}
+.coupleHeading .plain,.accountLine .plain{color:#834655;background:#f7e4e8;border-radius:12px;padding:10px 16px;flex:none}
+#coupleStatus:empty{display:none}
+.couplePending{margin:26px 0 12px}
+#coupleCompleted{border-top:1px solid #e5d9d8}
+.coupleSettings{margin-top:20px}
+.coupleSettings>details,.accountLine{border-bottom:1px solid #dde1d6;padding:6px 0}
+.coupleSettings>details[open]{padding-bottom:18px}
+.coupleSettings h2{font-size:15px;margin:12px 0}
+.accountLine{padding-bottom:16px;overflow-wrap:anywhere}
+#visibilitySettings button{padding:10px 14px;border-radius:10px;background:#e2eddf;color:#234e39}
+#visibilitySettings label{overflow-wrap:anywhere}
+#visibilitySettings input{flex:none}
+.headerActions{display:flex;flex-wrap:wrap;justify-content:flex-end}
+.headerActions .plain{padding:8px 6px;white-space:nowrap}
+.planTools{float:right;display:flex;gap:4px;margin:-6px -6px 0 6px}
+.planTools button{color:#833d54}
+.planTools button:last-child{color:#99443a}
+.loveCard h2,.loveCard>progress{clear:both}
+.historyRow{padding:16px;background:white;border:1px solid #dde1d6;border-radius:14px;margin:10px 0;overflow-wrap:anywhere}
+.historyRow h2{font-size:17px;margin:7px 0}
+.historyRow p{margin:6px 0}
+@media(max-width:370px){header{padding-inline:12px}.headerActions .plain{font-size:13px;padding-inline:4px}}
+.saveArea{position:sticky;bottom:0;background:#fafbf6;padding:8px 0}
+#saveStatus{margin:0 0 8px;color:#833d54;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#saveStatus:empty{display:none}
+#form input,#form select{scroll-margin-bottom:100px}

@@ -103,7 +103,20 @@ public class SegmentTest extends Instrumentation {
             js("navigate('wish');hit('LongWish',0)");check("taskBy('LongWish').achieved && taskBy('LongWish').percent===100");
             clock(day.plusDays(2),10);Thread.sleep(500);
             if(notified("LongProject")||notified("LongWish"))throw new AssertionError("completed reminders");
-            result.putString("result","PASS: time-only reminders on consecutive days, suppression after completion, actual forms, five daily parts, optional dates, range validation, weighted progress, undo, system reminders, daily reset and persistent project/wish completion");
+            js("navigate('couple')");
+            check("document.querySelector('.cloudForm input[type=email]')!==null");
+            js("document.querySelector('[name=mode]').value='signup'");
+            check("document.querySelector('[name=mode]').value==='signup'");
+            android.content.SharedPreferences prefs=getTargetContext().getSharedPreferences("couple",0);
+            LocalDate monthEnd=java.time.YearMonth.from(day).plusMonths(1).atEndOfMonth();
+            JSONObject goal=new JSONObject().put("id","monthly-test").put("title","Test Savings").put("target",10000).put("saved",600).put("monthly",1000).put("monthSaved",600);
+            prefs.edit().putString("month",java.time.YearMonth.from(monthEnd).toString()).putString("goals",new org.json.JSONArray().put(goal).toString()).commit();
+            long targetMillis=monthEnd.atTime(21,1).atZone(ZoneId.of("Asia/Shanghai")).toInstant().toEpochMilli();
+            shell("cmd alarm set-time "+targetMillis);
+            for(int i=0;i<35&&!notified("共同存钱 · 月末提醒");i++)Thread.sleep(200);
+            if(!notified("共同存钱 · 月末提醒"))throw new AssertionError("monthly goal reminder");
+            prefs.edit().remove("goals").remove("month").remove("notified:monthly-test").commit();
+            result.putString("result","PASS: couple registration screen and month-end savings reminder, time-only reminders on consecutive days, suppression after completion, actual forms, five daily parts, optional dates, range validation, weighted progress, undo, system reminders, daily reset and persistent project/wish completion");
         }catch(Throwable e){result.putString("result","FAIL: "+android.util.Log.getStackTraceString(e));}
         finally{
             try{shell("cmd alarm set-time "+(original+SystemClock.elapsedRealtime()-started));shell("settings put global auto_time "+automatic);}catch(Exception ignored){}
